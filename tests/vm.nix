@@ -37,6 +37,8 @@ locale=de_DE.UTF-8
     machine.wait_for_unit("selkies.service", "user")
     machine.wait_for_open_port(8082)
     machine.succeed("curl -sf http://localhost:8082/ | grep -qi '<html'")
+    # Served from the store, not a /tmp copy that tmpfiles' age cleanup deletes under a running session.
+    machine.fail("ls -d /tmp/selkies_web*")
     machine.wait_for_unit("webtop-session.service")
 
     # A gray screen is KWin up but not compositing (no render device); the session unit still looks healthy.

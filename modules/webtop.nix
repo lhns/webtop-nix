@@ -653,6 +653,9 @@ in
         SELKIES_PORT = toString cfg.port;
         # Authentication is the job of whatever fronts this port.
         SELKIES_ENABLE_BASIC_AUTH = "false";
+        # Serve the client from the store. Unset, Selkies copies it to /tmp once at start, and
+        # systemd-tmpfiles' 10-day /tmp cleanup then deletes it under a running session: `/` gives 404.
+        SELKIES_WEB_ROOT = "${cfg.package}/${cfg.package.pythonModule.sitePackages}/selkies/selkies_web";
         # No SELKIES_SUBFOLDER: a reverse proxy strips a path prefix before it reaches us and the web client
         # derives it from the page URL; setting it would make Selkies expect it on every route.
         SELKIES_ENABLE_CLIPBOARD = cfg.clipboard;
